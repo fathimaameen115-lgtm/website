@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume | My Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== BASIC STYLING ===== */
+
+        :root {
+            --primary: #d6336c;
+            --accent: #f783ac;
+            --bg: #fff5f8;
+            --card: white;
+            --text: #3b1f2b;
+            --soft: #fff0f6;
+            --border: #fbd5e3;
+        }
+
+        /* Dark Theme */
+
+        body.dark {
+            --bg: #1d0f19;
+            --card: #2a1623;
+            --text: #fde6ef;
+            --soft: #3a1d2d;
+            --border: #4a2a3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: 0.3s;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        /* ===== NAVIGATION BAR ===== */
+
+        header {
+            background: var(--card);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1050px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        #themeBtn, .menu-toggle {
+            background: var(--soft);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            padding: 9px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.12);
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+        }
+
+        /* ===== BUTTONS ===== */
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 23px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        /* ===== EDUCATION TABLE ===== */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        tbody tr:hover {
+            background: var(--soft);
+        }
+
+        caption {
+            text-align: left;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        /* ===== TWO COLUMN LAYOUT ===== */
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* ===== SKILL BARS ===== */
+
+        .skill {
+            margin-bottom: 18px;
+        }
+
+        .skill-head {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .bar {
+            height: 10px;
+            background: var(--soft);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #d6336c, #faa2c1);
+            border-radius: 10px;
+        }
+
+        /* ===== LISTS AND TAGS ===== */
+
+        .bullets {
+            list-style: none;
+        }
+
+        .bullets li {
+            margin-bottom: 10px;
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .bullets li::before {
+            content: "❀";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tags span {
+            background: var(--soft);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+        }
+
+        /* ===== PROJECT ACCORDION ===== */
+
+        .acc-head {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .acc-head:hover {
+            background: var(--border);
+        }
+
+        .sign {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .acc-body {
+            padding: 15px;
+            display: none;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+
+        @media (max-width: 760px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 15px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        /* ===== PRINT SETTINGS ===== */
+
+        @media print {
+            header, footer, .no-print {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .card {
+                box-shadow: none;
+                border: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <nav>
+
+            <span class="logo">Fathima Leeba✿</span>
+
+            <button class="menu-toggle">☰</button>
+
+            <div class="nav-links">
+
+                <a href="index.html">Home</a>
+                <a href="biodata.html">Biodata</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+
+                <button id="themeBtn">🌓</button>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <div class="no-print">
+            <h1>Resume</h1>
+
+            <button class="btn" id="printBtn">
+                🖨 Print / Save as PDF
+            </button>
+        </div>
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="card">
+
+            <h2>Fathima Leeba</h2>
+
+            <p>
+                fathimaleeba@email.com |
+                📞 +91 98765 43210 |
+                📍 Bengaluru, Karnataka
+            </p>
+
+            <p>
+                linkedin.com/in/leeba |
+                github.com/leeba
+            </p>
+
+        </section>
+
+
+        <!-- CAREER OBJECTIVE -->
+
+        <section class="card">
+
+            <h2 class="title">Career Objective</h2>
+
+            <p>
+                To obtain a challenging position in the software
+                industry where I can apply my technical skills,
+                contribute to the team and grow professionally.
+            </p>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+
+        <section class="card">
+
+            <h2 class="title">Education</h2>
+
+            <table>
+
+                <caption>Academic Qualifications</caption>
+
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Institution</th>
+                        <th>Year</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>B.E. Computer Science</td>
+                        <td>Rajeev Institute of Technology</td>
+                        <td>2024–2028</td>
+                        <td>8.5 CGPA</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pre-University (PCMC)</td>
+                        <td>ABC PU College</td>
+                        <td>2022–2023</td>
+                        <td>90%</td>
+                    </tr>
+
+                    <tr>
+                        <td>SSLC</td>
+                        <td>HP School</td>
+                        <td>2021</td>
+                        <td>92%</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- SKILLS AND CERTIFICATIONS -->
+
+        <section class="grid-2">
+
+            <div class="card">
+
+                <h2 class="title">Technical Skills</h2>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>HTML / CSS</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" data-level="90"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>JavaScript / jQuery</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" data-level="75"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>Java</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" data-level="70"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>Python</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" data-level="65"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>SQL / MySQL</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" data-level="80"></div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2 class="title">Certifications</h2>
+
+                <ul class="bullets">
+                    <li>Web Development Certification – Platform Name</li>
+                    <li>Python Programming – NPTEL</li>
+                    <li>Database Management – Coursera</li>
+                    <li>Participation in Hackathon / Tech Fest</li>
+                </ul>
+
+                <br>
+
+                <h2 class="title">Languages</h2>
+
+                <div class="tags">
+                    <span>English</span>
+                    <span>Hindi</span>
+                    <span>Kannada</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section class="card">
+
+            <h2 class="title">
+                Projects
+                <small>(Click to expand)</small>
+            </h2>
+
+            <div class="acc-head">
+                <span>1. OPD Queue Tracker & Appointment Slots System</span>
+                <span class="sign">+</span>
+            </div>
+
+            <div class="acc-body">
+                <ul class="bullets">
+                    <li>Tracks patient queues and books appointment slots.</li>
+                    <li>Tools: HTML, CSS, JavaScript, SQL.</li>
+                    <li>Reduces waiting time and provides queue status.</li>
+                </ul>
+            </div>
+
+
+            <div class="acc-head">
+                <span>2. Personal Portfolio Website</span>
+                <span class="sign">+</span>
+            </div>
+
+            <div class="acc-body">
+                <ul class="bullets">
+                    <li>Multi-page responsive portfolio website.</li>
+                    <li>Tools: HTML5, CSS3, jQuery.</li>
+                </ul>
+            </div>
+
+
+            <div class="acc-head">
+                <span>3. Smart Attendance System</span>
+                <span class="sign">+</span>
+            </div>
+
+            <div class="acc-body">
+                <ul class="bullets">
+                    <li>Allows teachers to mark attendance easily.</li>
+                    <li>Tools: HTML, CSS, JavaScript, PHP, MySQL.</li>
+                </ul>
+            </div>
+
+        </section>
+
+
+        <!-- DECLARATION -->
+
+        <section class="card">
+
+            <h2 class="title">Declaration</h2>
+
+            <p>
+                I hereby declare that the above information
+                is true to the best of my knowledge.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+       &copy; 2026 Fathima Leeba All rights reserved.
+    </footer>
+
+
+    <!-- JQUERY LIBRARY -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- JAVASCRIPT AND JQUERY -->
+
+    <script>
+
+        // Wait until the HTML page is ready
+
+        $(document).ready(function() {
+
+
+            // 1. MOBILE MENU
+
+            $('.menu-toggle').click(function() {
+                $('.nav-links').toggleClass('open');
+            });
+
+
+            // 2. ACTIVE NAVIGATION LINK
+
+            var page = location.pathname.split('/').pop();
+
+            $('.nav-links a').each(function() {
+
+                if ($(this).attr('href') === page) {
+                    $(this).addClass('active');
+                }
+
+            });
+
+
+            // 3. DARK MODE
+
+            if (localStorage.getItem('theme') === 'dark') {
+                $('body').addClass('dark');
+            }
+
+            $('#themeBtn').click(function() {
+
+                $('body').toggleClass('dark');
+
+                if ($('body').hasClass('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+
+            });
+
+
+            // 4. SKILL BAR ANIMATION
+
+            $('.bar-fill').each(function() {
+
+                var level = $(this).data('level');
+
+                $(this).animate({
+                    width: level + '%'
+                }, 1400);
+
+            });
+
+
+            // 5. PROJECT ACCORDION
+
+            $('.acc-head').click(function() {
+
+                $(this).next('.acc-body').slideToggle(300);
+
+                var sign = $(this).find('.sign');
+
+                if (sign.text() === '+') {
+                    sign.text('−');
+                } else {
+                    sign.text('+');
+                }
+
+            });
+
+
+            // 6. PRINT RESUME
+
+            $('#printBtn').click(function() {
+                window.print();
+            });
+
+
+        });
+
+    </script>
+
+</body>
+</html>

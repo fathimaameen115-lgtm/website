@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | My Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f8;
+            color: #3b1f2b;
+            line-height: 1.6;
+        }
+
+        /* Dark Mode */
+
+        body.dark {
+            background: #1d0f19;
+            color: #fde6ef;
+        }
+
+        /* Navigation */
+
+        header {
+            background: white;
+            padding: 15px 8%;
+            border-bottom: 1px solid #fbd5e3;
+        }
+
+        body.dark header {
+            background: #2a1623;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d6336c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3b1f2b;
+            font-size: 14px;
+        }
+
+        body.dark .nav-links a {
+            color: #fde6ef;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #d6336c;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            background: #fff0f6;
+            color: #d6336c;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Main Content */
+
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* Heading */
+
+        .banner {
+            text-align: center;
+            padding: 55px 20px;
+            background: linear-gradient(135deg, #ffe0eb, #fff0f6);
+            border-radius: 25px;
+            margin-bottom: 40px;
+        }
+
+        .banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d6336c;
+            font-size: 38px;
+        }
+
+        .banner p {
+            color: #8a6575;
+            margin-top: 12px;
+        }
+
+        /* Contact Cards */
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #fbd5e3;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(214, 51, 108, 0.10);
+            transition: 0.3s;
+        }
+
+        body.dark .card {
+            background: #2a1623;
+            border-color: #4a2a3c;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #d6336c;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #8a6575;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        /* Social Media */
+
+        .social {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .social h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d6336c;
+            margin-bottom: 20px;
+        }
+
+        .social a {
+            display: inline-block;
+            text-decoration: none;
+            color: #d6336c;
+            background: #fff0f6;
+            padding: 10px 22px;
+            border-radius: 25px;
+            margin: 6px;
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            background: #d6336c;
+            color: white;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #3b1f2b;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 700px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 15px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .banner h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav>
+
+            <span class="logo">Fathima Leeba ✿</span>
+
+            <button class="menu-toggle">☰</button>
+
+            <div class="nav-links">
+
+                <a href="index.html">Home</a>
+                <a href="biodata.html">Biodata</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+
+                <button id="themeBtn">🌓</button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Contact Introduction -->
+
+        <section class="banner">
+
+            <h1>Let's Connect ✿</h1>
+
+            <p>
+                Have a project idea or want to collaborate?
+                
+            </p>
+
+        </section>
+
+        <!-- Contact Information -->
+
+        <section class="contact-cards">
+
+            <div class="card">
+
+                <div class="icon">✉</div>
+
+                <h3>Email</h3>
+
+                <p>fathimaleeba@email.com</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">☎</div>
+
+                <h3>Phone</h3>
+
+                <p>+91 98765 43210</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon">📍</div>
+
+                <h3>Location</h3>
+
+                <p>Bengaluru, Karnataka, India</p>
+
+            </div>
+
+        </section>
+
+        <!-- Social Media Links -->
+
+        <section class="social">
+
+            <h2>Find Me Online</h2>
+
+            <a href="#" target="_blank">LinkedIn</a>
+
+            <a href="#" target="_blank">GitHub</a>
+
+            <a href="#" target="_blank">Instagram</a>
+
+            <a href="mailto:priyasharma@email.com">Email Me</a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        &copy; 2026 Fathima Leeba All Rights Reserved.
+
+    </footer>
+
+    <!-- jQuery Library -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- jQuery Code -->
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Mobile Menu
+
+            $('.menu-toggle').click(function() {
+
+                $('.nav-links').toggleClass('open');
+
+            });
+
+            // Active Navigation Link
+
+            var page = location.pathname.split('/').pop();
+
+            $('.nav-links a').each(function() {
+
+                if ($(this).attr('href') == page) {
+
+                    $(this).addClass('active');
+
+                }
+
+            });
+
+            // Dark Mode
+
+            $('#themeBtn').click(function() {
+
+                $('body').toggleClass('dark');
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

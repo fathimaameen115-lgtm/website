@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata | My Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BASIC SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #fff5f8;
+            color: #3b1f2b;
+            line-height: 1.7;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            background: #1d0f19;
+            color: #fde6ef;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background: white;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #fbd5e3;
+        }
+
+        body.dark header {
+            background: #2a1623;
+        }
+
+        nav {
+            max-width: 1050px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d6336c;
+            font-size: 25px;
+            font-weight: bold;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3b1f2b;
+            padding: 8px 15px;
+            border-radius: 25px;
+        }
+
+        body.dark .nav-links a {
+            color: #fde6ef;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #d6336c;
+            color: white;
+        }
+
+        #themeBtn {
+            background: #fff0f6;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #d6336c;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #f783ac;
+            padding-bottom: 8px;
+        }
+
+        /* CARD DESIGN */
+        .card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #fbd5e3;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #d6336c20;
+            margin-bottom: 25px;
+        }
+
+        body.dark .card {
+            background: #2a1623;
+            border-color: #4a2a3c;
+        }
+
+        /* PERSONAL DETAILS TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #fbd5e3;
+        }
+
+        th {
+            width: 35%;
+            color: #d6336c;
+        }
+
+        /* TWO COLUMN LAYOUT */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        /* HOBBIES LIST */
+        .bullets {
+            list-style: none;
+        }
+
+        .bullets li {
+            margin-bottom: 10px;
+        }
+
+        .bullets li::before {
+            content: "❀ ";
+            color: #f783ac;
+        }
+
+        /* STRENGTH TAGS */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        .tags span {
+            background: #fff0f6;
+            color: #d6336c;
+            padding: 6px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color:#3b1f2b;
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+        @media (max-width: 760px) {
+
+            .menu-toggle {
+                display: block;
+                background: #fff0f6;
+                color: #d6336c;
+                border: none;
+                padding: 9px;
+                cursor: pointer;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding-top: 15px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+
+        <nav>
+
+            <span class="logo">Fathima Leeba✿</span>
+
+            <button class="menu-toggle">☰</button>
+
+            <div class="nav-links">
+
+                <a href="index.html">Home</a>
+                <a href="biodata.html">Biodata</a>
+                <a href="resume.html">Resume</a>
+                <a href="contact.html">Contact</a>
+
+                <button id="themeBtn">🌓</button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <h1>Biodata</h1>
+
+        <!-- PERSONAL DETAILS -->
+        <section class="card">
+
+            <h2>Personal Details</h2>
+
+            <table>
+
+                <tr>
+                    <th>Full Name</th>
+                    <td>Fathima Leeba</td>
+                </tr>
+
+                <tr>
+                    <th>Date of Birth</th>
+                    <td>16 / 10 / 2006</td>
+                </tr>
+
+                <tr>
+                    <th>Gender</th>
+                    <td>Female</td>
+                </tr>
+
+                <tr>
+                    <th>Nationality</th>
+                    <td>Indian</td>
+                </tr>
+
+                <tr>
+                    <th>Marital Status</th>
+                    <td>Unmarried</td>
+                </tr>
+
+                <tr>
+                    <th>Languages Known</th>
+                    <td>English, Hindi, Kannada</td>
+                </tr>
+
+                <tr>
+                    <th>Blood Group</th>
+                    <td>O +ve</td>
+                </tr>
+
+                <tr>
+                    <th>Address</th>
+                    <td>#12,  JP Nagar, Bengaluru, Karnataka - 560001</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- FAMILY DETAILS AND HOBBIES -->
+        <section class="grid-2">
+
+            <!-- FAMILY DETAILS -->
+            <div class="card">
+
+                <h2>Family Details</h2>
+
+                <table>
+
+                    <tr>
+                        <th>Father</th>
+                        <td>Ameen Ul Haq Khizer</td>
+                    </tr>
+
+                    <tr>
+                        <th>Occupation</th>
+                        <td>Business Man</td>
+                    </tr>
+
+                    <tr>
+                        <th>Mother</th>
+                        <td>Mubeen Taj</td>
+                    </tr>
+
+                    <tr>
+                        <th>Siblings</th>
+                        <td>1 Sister</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <!-- HOBBIES AND STRENGTHS -->
+            <div class="card">
+
+                <h2>Hobbies</h2>
+
+                <ul class="bullets">
+                    <li>Coding and building small projects</li>
+                    <li>Playing Badminton</li>
+                    <li>Doing vlogs</li>
+                    <li>Listening to music</li>
+                </ul>
+
+                <br>
+
+                <h3>Strengths</h3>
+
+                <div class="tags">
+                    <span>Quick Learner</span>
+                    <span>Team Player</span>
+                    <span>Punctual</span>
+                    <span>Creative</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DECLARATION -->
+        <section class="card">
+
+            <h2>Declaration</h2>
+
+            <p>
+                I hereby declare that the information given above
+                is true and correct to the best of my knowledge.
+            </p>
+
+            <p style="text-align:right; margin-top:20px;">
+                <strong>- Fathima Leeba</strong>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Fathima Leeba All rights reserved.
+    </footer>
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+        // Runs after the page loads
+        $(document).ready(function () {
+
+            // MOBILE MENU
+            $('.menu-toggle').click(function () {
+                $('.nav-links').toggleClass('open');
+            });
+
+            // ACTIVE NAVIGATION LINK
+            var page = location.pathname.split('/').pop();
+
+            $('.nav-links a').each(function () {
+
+                if ($(this).attr('href') == page) {
+                    $(this).addClass('active');
+                }
+
+            });
+
+            // DARK MODE
+            $('#themeBtn').click(function () {
+                $('body').toggleClass('dark');
+            });
+
+            // FADE IN CARDS
+            $('.card').hide().fadeIn(500);
+
+        });
+
+    </script>
+
+</body>
+</html>
